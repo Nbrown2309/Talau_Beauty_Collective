@@ -162,9 +162,8 @@ export default function App() {
 
 const SERV_ITEMS = [
   { label: 'Lash Extensions', p: 'services-lash' as Page },
-  { label: 'Facial Treatments', p: 'services-facial' as Page },
   { label: 'Lash Aftercare & Retention', p: 'services-aftercare' as Page },
-  { label: 'Policies', p: 'services-policies' as Page },
+  { label: 'Policies', p: 'services-policies' as Page }
 ]
 
 function NL({ label, active, onClick, dropdown }: { label: string; active: boolean; onClick: () => void; dropdown?: boolean }) {
