@@ -1,12 +1,11 @@
 import { useState, useEffect } from 'react'
-import portraitImage from '@/imports/IMG_9711.jpg'
-import galleryImageOne from '@/imports/IMG_3253.JPG'
-import galleryImageTwo from '@/imports/IMG_3254.JPG'
-import galleryImageThree from '@/imports/IMG_3255.JPG'
-import galleryImageFour from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.JPG'
-import galleryImageFive from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.JPG'
-import aboutImage from '@/imports/certificates/P1110722.JPG'
-import certificateHeroImage from '@/imports/certificates/P1110722.JPG'
+import galleryImageOne from '@/imports/IMG_3253.jpg'
+import galleryImageTwo from '@/imports/IMG_3254.jpg'
+import galleryImageThree from '@/imports/IMG_3255.jpg'
+import galleryImageFour from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.jpg'
+import galleryImageFive from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.jpg'
+import aboutImage from '@/imports/certificates/P1110722.jpg'
+import certificateHeroImage from '@/imports/certificates/P1110722.jpg'
 import lashCertImage from '@/imports/certificates/lash-extension-certification.png'
 import barbicideCertImage from '@/imports/certificates/barbicide-certification.png'
 import shearHavenCertImage from '@/imports/certificates/shear-haven-training.png'
@@ -147,8 +146,6 @@ export default function App() {
         {page === 'home'              && <HomePage go={go} />}
         {page === 'about'             && <AboutPage go={go} />}
         {page === 'services-lash'     && <LashPage go={go} />}
-        {page === 'services-facial'   && <FacialPage go={go} />}
-        {page === 'services-aftercare'&& <AftercareRetentionPage go={go} />}
         {page === 'services-policies' && <PoliciesPage />}
         {page === 'booking'           && <BookingPage />}
         {page === 'reviews'           && <ReviewsPage />}
@@ -532,49 +529,15 @@ function LashPage({ go }: { go: (p: Page) => void }) {
       <PageHero title="Lash Extensions" sub="Fuller, longer, beautifully natural" img="https://images.unsplash.com/photo-1612864271882-5107e9e3b0ce?w=1400&h=600&fit=crop&auto=format" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
-          <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '2rem', alignItems: 'stretch', marginBottom: '3rem' }}>
-            <div style={{ backgroundColor: C.card, padding: 'clamp(1.5rem,3vw,2rem)', border: `1px solid ${C.border}`, boxShadow: '0 20px 45px rgba(28,20,18,0.04)' }}>
-              <SectionLabel>Services & Pricing</SectionLabel>
-              <SectionHeading>Current Fresha menu</SectionHeading>
-              <p style={{ color: C.muted, maxWidth: 620, lineHeight: 1.8, marginTop: '1rem' }}>
-                Every set is customised to your eye shape, desired finish, and comfort level. This menu reflects the current services and pricing available through Fresha.
-              </p>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
-                {['Premium materials', 'Patch tests on request', 'NZ$30 booking deposit'].map(item => (
-                  <span key={item} style={{ padding: '0.45rem 0.8rem', border: `1px solid ${C.border}`, backgroundColor: C.cream, fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: C.muted }}>
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div style={{ background: 'linear-gradient(135deg, rgba(248,241,232,0.95), rgba(255,255,255,0.95))', padding: 'clamp(1.5rem,3vw,2rem)', border: `1px solid ${C.border}` }}>
-              <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.6rem' }}>Booking Note</div>
-              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.25rem', marginBottom: '0.8rem' }}>A calm, polished experience from start to finish</div>
-              <p style={{ color: C.muted, lineHeight: 1.8, fontSize: '0.9rem' }}>
-                Please arrive with clean, makeup-free lashes and allow a little extra time if you are trying a new style or needing a removal before a fresh set.
-              </p>
-              <button onClick={() => go('booking')} style={{ ...primaryBtn, marginTop: '1.25rem' }}>Book an Appointment</button>
-            </div>
-          </div>
-
-          <div style={{ marginBottom: '1rem' }}>
-            <SectionLabel>Featured Services</SectionLabel>
-            <SectionHeading>Choose your ideal finish</SectionHeading>
-          </div>
-          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '2rem' }}>
+          <SectionLabel>Services & Pricing</SectionLabel>
+          <SectionHeading>Lash Extension Menu</SectionHeading>
+          <p style={{ color: C.muted, maxWidth: 560, lineHeight: 1.8, marginTop: '1rem', marginBottom: '3rem' }}>All lash sets use premium, cruelty-free materials. Patch tests are available on request. Pricing is guide-only — your exact quote will be confirmed at consultation.</p>
+          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '3rem' }}>
             {LASH_SERVICES.map(s => <ServiceCard key={s.name} s={s} go={go} />)}
           </div>
-          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
-            {[
-              ['Patch tests', 'Available on request for sensitive eyes or first-time clients.'],
-              ['Retention', 'Infills every 2–3 weeks keep your set looking fresh and full.'],
-              ['Aftercare', 'Simple aftercare advice helps your lash set last longer and stay healthy.'],
-            ].map(([title, body]) => (
-              <div key={title} style={{ backgroundColor: C.card, padding: '1.2rem', border: `1px solid ${C.border}` }}>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1rem', marginBottom: '0.45rem' }}>{title}</div>
-                <div style={{ fontSize: '0.8rem', color: C.muted, lineHeight: 1.7 }}>{body}</div>
-              </div>
-            ))}
+          <div style={{ backgroundColor: C.card, padding: '2rem', borderLeft: `3px solid ${C.gold}`, maxWidth: 580 }}>
+            <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.5rem' }}>Good to Know</div>
+            <p style={{ fontSize: '0.88rem', color: C.muted, lineHeight: 1.75 }}>A $30 deposit is required to secure your booking. Please arrive with clean, makeup-free lashes. Late arrivals (15+ min) may need to reschedule.</p>
           </div>
         </div>
       </section>
@@ -582,81 +545,6 @@ function LashPage({ go }: { go: (p: Page) => void }) {
   )
 }
 
-/* ─────────────────────────── FACIAL SERVICES ─────────────────────────── */
-
-function FacialPage({ go }: { go: (p: Page) => void }) {
-  return (
-    <div>
-      <PageHero title="Facial Treatments" sub="Glowing skin, inside and out" img="https://images.unsplash.com/photo-1761718210055-e83ca7e2c9ad?w=1400&h=600&fit=crop&auto=format" />
-      <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
-        <div style={{ ...pageWrap }}>
-          <SectionLabel>Services & Pricing</SectionLabel>
-          <SectionHeading>Facial Treatment Menu</SectionHeading>
-          <p style={{ color: C.muted, maxWidth: 560, lineHeight: 1.8, marginTop: '1rem', marginBottom: '3rem' }}>Each facial is customised to your skin type and concerns. Products are carefully selected for sensitivity and efficacy.</p>
-          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '3rem' }}>
-            {FACIAL_SERVICES.map(s => <ServiceCard key={s.name} s={s} go={go} />)}
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}
-
-/* ─────────────────────────── AFTERCARE & RETENTION ─────────────────────────── */
-
-function AftercareRetentionPage({ go }: { go: (p: Page) => void }) {
-  const [openFaq, setOpenFaq] = useState<number | null>(null)
-  return (
-    <div>
-      <PageHero title="Lash Aftercare & Retention" sub="Keep your lashes looking their best" img="https://images.unsplash.com/photo-1588683301867-c442a9ed1389?w=1400&h=600&fit=crop&auto=format" />
-      <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
-        <div style={{ ...pageWrap }}>
-          <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem', alignItems: 'start' }}>
-            <div>
-              <SectionLabel>Care Instructions</SectionLabel>
-              <SectionHeading>Aftercare Guide</SectionHeading>
-              <div style={{ marginTop: '2rem' }}>
-                {AFTERCARE.map(({ icon, title, body }) => (
-                  <div key={title} style={{ display: 'flex', gap: '1rem', marginBottom: '1.5rem' }}>
-                    <div style={{ fontSize: '1.4rem', flexShrink: 0, marginTop: 2 }}>{icon}</div>
-                    <div>
-                      <div style={{ fontWeight: 600, fontSize: '0.9rem', marginBottom: '0.3rem' }}>{title}</div>
-                      <div style={{ color: C.muted, fontSize: '0.87rem', lineHeight: 1.7 }}>{body}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <div style={{ backgroundColor: C.card, padding: '1.5rem', border: `1px solid ${C.border}`, marginTop: '2rem' }}>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.75rem' }}>Lash Aftercare Kit</div>
-                <p style={{ fontSize: '0.87rem', color: C.muted, lineHeight: 1.7, marginBottom: '1rem' }}>Everything you need: lash cleanser, a spoolie brush, and a quick-reference aftercare card. Available for purchase at your appointment or online.</p>
-                <button onClick={() => go('contact')} style={primaryBtn}>Enquire to Purchase</button>
-              </div>
-            </div>
-            <div>
-              <SectionLabel>Frequently Asked</SectionLabel>
-              <SectionHeading>FAQs</SectionHeading>
-              <div style={{ marginTop: '2rem' }}>
-                {FAQS.map((faq, i) => (
-                  <div key={i} style={{ borderBottom: `1px solid ${C.border}` }}>
-                    <button onClick={() => setOpenFaq(openFaq === i ? null : i)} style={{ width: '100%', textAlign: 'left', background: 'none', border: 'none', padding: '1rem 0', display: 'flex', justifyContent: 'space-between', alignItems: 'center', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontSize: '0.9rem', fontWeight: 500, color: C.espresso }}>
-                      {faq.q}
-                      <span style={{ fontSize: '1.2rem', color: C.terra, flexShrink: 0, marginLeft: '1rem' }}>{openFaq === i ? '−' : '+'}</span>
-                    </button>
-                    {openFaq === i && (
-                      <div style={{ color: C.muted, fontSize: '0.87rem', lineHeight: 1.75, paddingBottom: '1rem', animation: 'fadeSlideIn 0.2s ease' }}>
-                        {faq.a}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  )
-}
 
 /* ─────────────────────────── POLICIES ─────────────────────────── */
 
@@ -887,23 +775,18 @@ function PageHero({ title, sub, img }: { title: string; sub: string; img: string
   )
 }
 
-function ServiceCard({ s, go }: { s: { name: string; desc: string; price: string; duration: string; category?: string; featured?: boolean }; go: (p: Page) => void }) {
+function ServiceCard({ s, go }: { s: { name: string; desc: string; price: string; duration: string }; go: (p: Page) => void }) {
   return (
-    <div style={{ background: 'linear-gradient(135deg, rgba(249,245,238,0.98), rgba(255,255,255,0.95))', padding: '1.75rem', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem', boxShadow: '0 16px 40px rgba(28,20,18,0.04)' }}>
+    <div style={{ backgroundColor: C.card, padding: '1.75rem', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem' }}>
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '0.7rem' }}>
-          <div style={{ padding: '0.35rem 0.7rem', borderRadius: 999, backgroundColor: s.featured ? `${C.terra}16` : `${C.gold}16`, color: s.featured ? C.terra : C.gold, fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 600 }}>
-            {s.category ?? 'Signature Service'}
-          </div>
-          <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', color: C.gold, textTransform: 'uppercase' }}>{s.duration}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
+          <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', flex: 1, paddingRight: '1rem' }}>{s.name}</div>
+          <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', color: C.terra, flexShrink: 0 }}>{s.price}</div>
         </div>
-        <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', marginBottom: '0.6rem' }}>{s.name}</div>
+        <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', color: C.gold, marginBottom: '0.75rem', textTransform: 'uppercase' }}>{s.duration}</div>
         <p style={{ fontSize: '0.87rem', color: C.muted, lineHeight: 1.7 }}>{s.desc}</p>
       </div>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
-        <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.25rem', color: C.terra }}>{s.price}</div>
-        <button onClick={() => go('booking')} style={{ ...outlineBtn, textAlign: 'center', fontSize: '0.72rem', padding: '0.6rem 1.1rem' }}>Book This →</button>
-      </div>
+      <button onClick={() => go('booking')} style={{ ...outlineBtn, textAlign: 'center', fontSize: '0.72rem' }}>Book This →</button>
     </div>
   )
 }
@@ -1004,15 +887,12 @@ function SiteFooter({ go }: { go: (p: Page) => void }) {
 /* ─────────────────────────── DATA ─────────────────────────── */
 
 const LASH_SERVICES = [
-  { category: 'Featured on Fresha', featured: true, name: 'Removal Before New Set', desc: 'A quick removal service before your next set so your appointment starts smoothly and comfortably.', price: 'NZ$15', duration: '20 min' },
-  { category: 'Featured on Fresha', featured: true, name: 'Lash Removal Only', desc: 'Safe, professional removal of an existing set with no damage to your natural lashes.', price: 'NZ$25', duration: '20 min' },
-  { category: 'Featured on Fresha', featured: true, name: 'Foreign Lash Removal', desc: 'Ideal for removing a different lash style or previous set before a fresh application.', price: 'NZ$30', duration: '30 min' },
-  { category: 'Featured on Fresha', featured: true, name: 'Hybrid', desc: 'A beautifully balanced mix of classic and volume for a softly defined, fuller effect.', price: 'NZ$77', duration: '1 hr 25 min' },
-  { category: 'Signature Sets', name: 'Classic Full Set', desc: 'One extension per natural lash for a natural, defined look. Perfect for first-time extension clients.', price: 'From NZ$120', duration: '90 – 120 min' },
-  { category: 'Signature Sets', name: 'Classic Infill', desc: 'Top up your classic set every 2–3 weeks to maintain that full, polished finish.', price: 'From NZ$65', duration: '60 – 75 min' },
-  { category: 'Signature Sets', name: 'Volume Full Set', desc: 'Fans of 2–6 fine extensions per natural lash for a glamorous, fluffy look.', price: 'From NZ$160', duration: '120 – 150 min' },
-  { category: 'Signature Sets', name: 'Volume Infill', desc: 'Keep your volume set looking its best with a regular infill appointment.', price: 'From NZ$80', duration: '75 – 90 min' },
-  { category: 'Signature Sets', name: 'Mega Volume Full Set', desc: 'Maximum drama with the densest fans available. Bold, striking, and undeniably gorgeous.', price: 'From NZ$195', duration: '150 – 180 min' },
+  { name: 'Classic Full Set', desc: 'One extension per natural lash for a natural, defined look. Perfect for first-time extension clients.', price: 'From $120', duration: '90 – 120 min' },
+  { name: 'Classic Infill', desc: 'Top up your classic set every 2–3 weeks to maintain that full, polished finish.', price: 'From $65', duration: '60 – 75 min' },
+  { name: 'Volume Full Set', desc: 'Fans of 2–6 fine extensions per natural lash for a glamorous, fluffy look.', price: 'From $160', duration: '120 – 150 min' },
+  { name: 'Volume Infill', desc: 'Keep your volume set looking its best with a regular infill appointment.', price: 'From $80', duration: '75 – 90 min' },
+  { name: 'Mega Volume Full Set', desc: 'Maximum drama with the densest fans available. Bold, striking, and undeniably gorgeous.', price: 'From $195', duration: '150 – 180 min' },
+  { name: 'Lash Removal', desc: 'Safe, professional removal of extension sets with no damage to natural lashes.', price: '$25', duration: '20 – 30 min' },
 ]
 
 const FACIAL_SERVICES = [
