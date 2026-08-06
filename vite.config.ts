@@ -32,12 +32,15 @@ export default defineConfig(({ mode }) => {
     server: {
       host: '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
-      strictPort: true,
-      watch: { ignored: ['**/.figma/**'] },
+      strictPort: false,
+      watch: {
+        ignored: ['**/.figma/**', '**/src/imports/**'],
+      },
     },
     preview: {
       host: '0.0.0.0',
       port: parseInt(process.env.PORT || '8443'),
+      strictPort: false,
     },
   }
 })

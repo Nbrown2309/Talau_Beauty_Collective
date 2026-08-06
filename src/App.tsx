@@ -1,5 +1,12 @@
 import { useState, useEffect } from 'react'
-import certImage from '@/imports/IMG_9711.jpg'
+import portraitImage from '@/imports/IMG_9711.jpg'
+import galleryImageOne from '@/imports/IMG_3253.JPG'
+import galleryImageTwo from '@/imports/IMG_3254.JPG'
+import galleryImageThree from '@/imports/IMG_3255.JPG'
+import galleryImageFour from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.JPG'
+import galleryImageFive from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.JPG'
+import aboutImage from '@/imports/certificates/P1110722.JPG'
+import certificateHeroImage from '@/imports/certificates/P1110722.JPG'
 import lashCertImage from '@/imports/certificates/lash-extension-certification.png'
 import barbicideCertImage from '@/imports/certificates/barbicide-certification.png'
 import shearHavenCertImage from '@/imports/certificates/shear-haven-training.png'
@@ -19,44 +26,43 @@ type Page =
   | 'contact'
 
 const C = {
-  cream:     '#F5EFE7',
-  card:      '#EDE5D8',
-  espresso:  '#1C1412',
-  terra:     '#B8694A',
-  gold:      '#C9A46B',
-  muted:     '#9E8A7E',
-  border:    'rgba(28,20,18,0.12)',
-  darkBg:    '#1C1412',
+  cream:     '#FBF6F0',
+  card:      '#F4F1EB',
+  espresso:  '#2D2722',
+  terra:     '#C8B59D',
+  gold:      '#D8C1A6',
+  muted:     '#8F847A',
+  lightText: '#E8DDD2',
+  border:    'rgba(45,39,34,0.12)',
+  darkBg:    '#ECE8E4',
 }
 
 const ANNOUNCEMENTS = [
-  'New clients: 15% off your first booking — sign up for your code',
-  'Now booking for August & September — limited spots available',
-  'Lash aftercare kits available — ask at your next appointment',
+  'Now booking — limited spots available',
+  'Lash aftercare kits available — ask at your next appointment'
+]
+
+const HOME_GALLERY = [
+  { src: galleryImageOne, alt: 'A close-up view of a beautifully finished lash set', title: 'Signature Lashes', subtitle: 'Soft, polished, and full of definition' },
+  { src: galleryImageTwo, alt: 'Angelina Talau-Brown preparing a client for a facial treatment', title: 'Calm Studio Experience', subtitle: 'A warm, considered environment from start to finish' },
+  { src: galleryImageThree, alt: 'Luxury skincare and beauty products arranged for a facial treatment', title: 'Tailored Treatments', subtitle: 'Products and care chosen with your skin in mind' },
+  { src: galleryImageFour, alt: 'A refined salon setting with thoughtful finishing details', title: 'Thoughtful Detail', subtitle: 'Every touchpoint is designed to feel elevated' },
+  { src: galleryImageFive, alt: 'A client enjoying a premium lash appointment in a relaxed studio', title: 'Comfort First', subtitle: 'Professional care in a welcoming, restorative setting' },
 ]
 
 export default function App() {
   const [page, setPage]               = useState<Page>('home')
   const [annIdx, setAnnIdx]           = useState(0)
-  const [popup, setPopup]             = useState(false)
-  const [popupDone, setPopupDone]     = useState(false)
-  const [email, setEmail]             = useState('')
-  const [emailDone, setEmailDone]     = useState(false)
+  // Removed email signup popup state (no popup on any page)
   const [servOpen, setServOpen]       = useState(false)
   const [mobileOpen, setMobileOpen]   = useState(false)
-  const [gallFilter, setGallFilter]   = useState<'all' | 'lash' | 'facials'>('all')
 
   useEffect(() => {
     const t = setInterval(() => setAnnIdx(i => (i + 1) % ANNOUNCEMENTS.length), 4500)
     return () => clearInterval(t)
   }, [])
 
-  useEffect(() => {
-    if (!popupDone) {
-      const t = setTimeout(() => setPopup(true), 3200)
-      return () => clearTimeout(t)
-    }
-  }, [popupDone])
+  // Popup removed: no effect needed
 
   const go = (p: Page) => {
     setPage(p)
@@ -67,44 +73,12 @@ export default function App() {
 
   return (
     <div style={{ fontFamily: "'Outfit', sans-serif", backgroundColor: C.cream, color: C.espresso, minHeight: '100vh' }}>
-      {/* ── Email Popup ── */}
-      {popup && !popupDone && (
-        <div style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(28,20,18,0.65)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-          <div style={{ background: C.cream, maxWidth: 460, width: '100%', padding: '3rem 2.5rem', position: 'relative', textAlign: 'center', animation: 'fadeSlideIn 0.4s ease' }}>
-            <button onClick={() => { setPopup(false); setPopupDone(true) }} style={{ position: 'absolute', top: '1.1rem', right: '1.4rem', background: 'none', border: 'none', fontSize: '1.4rem', color: C.muted, cursor: 'pointer', lineHeight: 1 }}>×</button>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: C.gold, marginBottom: '1rem' }}>Welcome Gift</div>
-            {emailDone ? (
-              <>
-                <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.9rem', marginBottom: '0.75rem' }}>You're in!</h2>
-                <p style={{ color: C.muted, lineHeight: 1.7 }}>Check your inbox for your 15% discount code. We can't wait to see you.</p>
-                <button onClick={() => { setPopup(false); setPopupDone(true) }} style={{ marginTop: '1.75rem', backgroundColor: C.terra, color: C.cream, border: 'none', padding: '0.85rem 2rem', fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 500 }}>Close</button>
-              </>
-            ) : (
-              <>
-                <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.6rem, 4vw, 2.1rem)', marginBottom: '0.75rem', lineHeight: 1.15 }}>15% off your<br /><em style={{ color: C.terra }}>first appointment</em></h2>
-                <p style={{ color: C.muted, fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1.75rem' }}>Join the Talau inner circle for exclusive offers, aftercare tips, and first access to new services.</p>
-                <form onSubmit={e => { e.preventDefault(); setEmailDone(true) }} style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-                  <input type="email" required placeholder="your@email.com" value={email} onChange={e => setEmail(e.target.value)}
-                    style={{ padding: '0.85rem 1rem', border: `1px solid ${C.border}`, background: 'transparent', fontSize: '0.9rem', outline: 'none', fontFamily: "'Outfit', sans-serif", color: C.espresso }} />
-                  <button type="submit" style={{ backgroundColor: C.terra, color: C.cream, border: 'none', padding: '0.85rem', fontSize: '0.8rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
-                    Claim My 15% Off
-                  </button>
-                </form>
-                <p style={{ marginTop: '1rem', fontSize: '0.72rem', color: C.muted }}>No spam. Unsubscribe anytime.</p>
-              </>
-            )}
-          </div>
-        </div>
-      )}
+      {/* Email popup removed site-wide */}
 
       {/* ── Announcement Bar ── */}
-      <div style={{ backgroundColor: C.darkBg, color: C.gold, textAlign: 'center', padding: '0.6rem 1rem', fontSize: '0.76rem', letterSpacing: '0.1em' }}>
+      <div style={{ backgroundColor: C.darkBg, color: C.espresso, textAlign: 'center', padding: '0.6rem 1rem', fontSize: '0.76rem', letterSpacing: '0.1em' }}>
         <span key={annIdx} className="anim-fade-in" style={{ display: 'inline-block' }}>
           {ANNOUNCEMENTS[annIdx]}
-          {' · '}
-          <button onClick={() => setPopup(true)} style={{ background: 'none', border: 'none', color: C.gold, textDecoration: 'underline', cursor: 'pointer', fontSize: 'inherit', fontFamily: 'inherit', letterSpacing: 'inherit' }}>
-            Sign up →
-          </button>
         </span>
       </div>
 
@@ -170,7 +144,7 @@ export default function App() {
 
       {/* ── Page Content ── */}
       <main>
-        {page === 'home'              && <HomePage go={go} gallFilter={gallFilter} setGallFilter={setGallFilter} setPopup={setPopup} />}
+        {page === 'home'              && <HomePage go={go} />}
         {page === 'about'             && <AboutPage go={go} />}
         {page === 'services-lash'     && <LashPage go={go} />}
         {page === 'services-facial'   && <FacialPage go={go} />}
@@ -182,7 +156,7 @@ export default function App() {
         {page === 'contact'           && <ContactPage />}
       </main>
 
-      <SiteFooter go={go} setPopup={setPopup} />
+      <SiteFooter go={go} />
     </div>
   )
 }
@@ -212,13 +186,13 @@ const dropdownItemStyle: React.CSSProperties = {
 /* ─────────────────────────── SHARED STYLES ─────────────────────────── */
 
 const primaryBtn: React.CSSProperties = {
-  backgroundColor: C.terra, color: C.cream, border: 'none',
+  backgroundColor: C.terra, color: C.lightText, border: 'none',
   padding: '0.65rem 1.6rem', fontSize: '0.76rem', letterSpacing: '0.14em',
   textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600,
 }
 
 const outlineBtn: React.CSSProperties = {
-  backgroundColor: 'transparent', color: C.espresso, border: `1px solid rgba(28,20,18,0.3)`,
+  backgroundColor: 'transparent', color: C.espresso, border: `1px solid rgba(45,39,34,0.12)`,
   padding: '0.65rem 1.6rem', fontSize: '0.76rem', letterSpacing: '0.14em',
   textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 500,
 }
@@ -228,24 +202,111 @@ function SectionLabel({ children }: { children: React.ReactNode }) {
 }
 
 function SectionHeading({ children, light }: { children: React.ReactNode; light?: boolean }) {
-  return <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.15, color: light ? C.cream : C.espresso }}>{children}</h2>
+  return <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2rem, 4vw, 3rem)', lineHeight: 1.15, color: light ? C.lightText : C.espresso }}>{children}</h2>
 }
 
 const pageWrap: React.CSSProperties = { maxWidth: 1200, margin: '0 auto', padding: '0 2rem' }
 
 /* ─────────────────────────── HOME PAGE ─────────────────────────── */
 
-function HomePage({ go, gallFilter, setGallFilter, setPopup }: { go: (p: Page) => void; gallFilter: string; setGallFilter: (f: any) => void; setPopup: (b: boolean) => void }) {
+function HomePage({ go }: { go: (p: Page) => void }) {
   return (
     <>
       <HeroSection go={go} />
-      <GallerySection gallFilter={gallFilter} setGallFilter={setGallFilter} />
-      <LoyaltySection setPopup={setPopup} />
+      <LoyaltySection />
       <CTABanner go={go} />
       <MissionSection go={go} />
+      <StudioGallery />
       <CertPreview go={go} />
       <ReviewsPreview go={go} />
     </>
+  )
+}
+
+function StudioGallery() {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [touchStart, setTouchStart] = useState<number | null>(null)
+
+  const goTo = (index: number) => {
+    setActiveIndex((index + HOME_GALLERY.length) % HOME_GALLERY.length)
+  }
+
+  const handleTouchStart = (clientX: number) => setTouchStart(clientX)
+  const handleTouchEnd = (clientX: number) => {
+    if (touchStart === null) return
+    const delta = clientX - touchStart
+    if (delta > 50) {
+      goTo(activeIndex - 1)
+    } else if (delta < -50) {
+      goTo(activeIndex + 1)
+    }
+    setTouchStart(null)
+  }
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        goTo(activeIndex + 1)
+      }
+      if (event.key === 'ArrowLeft') {
+        goTo(activeIndex - 1)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeIndex])
+
+  const current = HOME_GALLERY[activeIndex]
+
+  return (
+    <section style={{ padding: 'clamp(4rem,8vw,7rem) 0', backgroundColor: C.cream }}>
+      <div style={{ ...pageWrap }}>
+        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2rem' }}>
+          <div>
+            <SectionLabel>Studio Moments</SectionLabel>
+            <SectionHeading>Explore the experience</SectionHeading>
+          </div>
+          <div style={{ fontSize: '0.82rem', color: C.muted }}>Swipe, click, or use the arrows to browse</div>
+        </div>
+
+        <div style={{ display: 'grid', gridTemplateColumns: '1.3fr 0.7fr', gap: '1.25rem', alignItems: 'stretch' }} className="mission-grid">
+          <div
+            style={{ position: 'relative', backgroundColor: C.card, border: `1px solid ${C.border}`, overflow: 'hidden', minHeight: 420 }}
+            aria-roledescription="carousel"
+            aria-label="Studio gallery"
+            tabIndex={0}
+            onTouchStart={(e) => handleTouchStart(e.touches[0].clientX)}
+            onTouchEnd={(e) => handleTouchEnd(e.changedTouches[0].clientX)}
+          >
+            <img src={current.src} alt={current.alt} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.35s ease' }} />
+            <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(45,39,34,0.08) 0%, transparent 42%)' }} />
+            <div style={{ position: 'absolute', bottom: '1.5rem', left: '1.5rem', right: '1.5rem', backgroundColor: 'rgba(249,245,238,0.92)', padding: '1rem 1.1rem', maxWidth: 340 }}>
+              <div style={{ fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.35rem' }}>{current.title}</div>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.05rem', color: C.espresso, marginBottom: '0.25rem' }}>{current.subtitle}</div>
+            </div>
+            <button onClick={() => goTo(activeIndex - 1)} aria-label="View previous image" style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', backgroundColor: 'rgba(249,245,238,0.9)', border: 'none', width: 42, height: 42, cursor: 'pointer', color: C.espresso, fontSize: '1rem' }}>
+              ←
+            </button>
+            <button onClick={() => goTo(activeIndex + 1)} aria-label="View next image" style={{ position: 'absolute', right: '1rem', top: '50%', transform: 'translateY(-50%)', backgroundColor: 'rgba(249,245,238,0.9)', border: 'none', width: 42, height: 42, cursor: 'pointer', color: C.espresso, fontSize: '1rem' }}>
+              →
+            </button>
+          </div>
+
+          <div style={{ display: 'grid', gap: '0.85rem' }}>
+            {HOME_GALLERY.map((item, index) => (
+              <button key={item.title} onClick={() => setActiveIndex(index)} style={{ textAlign: 'left', border: index === activeIndex ? `1px solid ${C.terra}` : `1px solid ${C.border}`, backgroundColor: index === activeIndex ? `${C.terra}12` : C.card, padding: '0.9rem 1rem', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+                <img src={item.src} alt="" aria-hidden="true" loading="lazy" style={{ width: 72, height: 72, objectFit: 'cover', flexShrink: 0 }} />
+                <div>
+                  <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '0.95rem', color: C.espresso, marginBottom: '0.2rem' }}>{item.title}</div>
+                  <div style={{ fontSize: '0.72rem', color: C.muted, lineHeight: 1.5 }}>{item.subtitle}</div>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }
 
@@ -256,10 +317,10 @@ function HeroSection({ go }: { go: (p: Page) => void }) {
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 'clamp(3rem,7vw,6rem) clamp(2rem,5vw,5rem) clamp(3rem,7vw,6rem) clamp(2rem,6vw,6rem)' }}>
         <SectionLabel>Auckland, New Zealand</SectionLabel>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2.6rem,5vw,4.4rem)', lineHeight: 1.08, marginBottom: '1.4rem' }}>
-          Lashes &amp; skin,<br /><em style={{ color: C.terra }}>crafted</em><br />with care.
+          Lashes<br /><em style={{ color: C.terra }}>crafted</em><br />with care.
         </h1>
         <p style={{ fontSize: '1rem', color: C.muted, lineHeight: 1.8, maxWidth: 380, marginBottom: '2.25rem' }}>
-          Premium lash extensions and facial treatments, personalised to you. Angelina TalauBrown brings certified expertise and genuine warmth to every appointment.
+          Premium lashes personalised to you. Talau Beauty Collective brings certified expertise and genuine warmth to every appointment.
         </p>
         <div style={{ display: 'flex', gap: '0.875rem', flexWrap: 'wrap' }}>
           <button onClick={() => go('booking')} style={primaryBtn}>Book Now</button>
@@ -276,8 +337,8 @@ function HeroSection({ go }: { go: (p: Page) => void }) {
       </div>
 
       <div className="hero-img" style={{ position: 'relative', backgroundColor: C.card, minHeight: 480, overflow: 'hidden' }}>
-        <img src="https://images.unsplash.com/photo-1528047128849-2382ff646073?w=900&h=1100&fit=crop&auto=format" alt="Close up of beautifully applied lash extensions" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 55%, rgba(28,20,18,0.3))' }} />
+        <img src={galleryImageFive} alt="Close up of beautifully applied lash extensions in a calm studio setting" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 55%, rgba(45,39,34,0.08))' }} />
         <div style={{ position: 'absolute', bottom: '2.5rem', left: '2rem', backgroundColor: C.cream, padding: '1rem 1.4rem', borderLeft: `3px solid ${C.gold}` }}>
           <div style={{ fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted, marginBottom: 4 }}>New clients</div>
           <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.05rem' }}>15% off your first visit</div>
@@ -287,53 +348,8 @@ function HeroSection({ go }: { go: (p: Page) => void }) {
   )
 }
 
-/* Gallery */
-const GALLERY = [
-  { id: 1, type: 'lash', src: 'https://images.unsplash.com/photo-1612864271882-5107e9e3b0ce?w=600&h=750&fit=crop&auto=format', alt: 'Lash extensions close up blue eye' },
-  { id: 2, type: 'lash', src: 'https://images.unsplash.com/photo-1588683301867-c442a9ed1389?w=600&h=750&fit=crop&auto=format', alt: 'Lash extensions with black hair tie' },
-  { id: 3, type: 'facials', src: 'https://images.unsplash.com/photo-1761718210055-e83ca7e2c9ad?w=600&h=750&fit=crop&auto=format', alt: 'Beautician applying facial mask treatment' },
-  { id: 4, type: 'lash', src: 'https://images.unsplash.com/photo-1761475011451-8ba8cb188699?w=600&h=750&fit=crop&auto=format', alt: "Close up of woman's eye with lash extensions" },
-  { id: 5, type: 'lash', src: 'https://images.unsplash.com/photo-1750967785153-ac30b4eb9ac6?w=600&h=750&fit=crop&auto=format', alt: 'Close up green eye with long lashes' },
-  { id: 6, type: 'facials', src: 'https://images.unsplash.com/photo-1773565744218-d8d11de58362?w=600&h=750&fit=crop&auto=format', alt: 'Luxury skincare products arranged on wooden table' },
-]
-
-function GallerySection({ gallFilter, setGallFilter }: { gallFilter: string; setGallFilter: (f: any) => void }) {
-  const items = gallFilter === 'all' ? GALLERY : GALLERY.filter(g => g.type === gallFilter)
-  return (
-    <section style={{ backgroundColor: C.card, padding: 'clamp(4rem,8vw,7rem) 0' }}>
-      <div style={{ ...pageWrap }}>
-        <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1.5rem', marginBottom: '2.5rem' }}>
-          <div>
-            <SectionLabel>Portfolio</SectionLabel>
-            <SectionHeading>Our best work</SectionHeading>
-          </div>
-          <div style={{ display: 'flex', gap: '0.5rem' }}>
-            {(['all', 'lash', 'facials'] as const).map(f => (
-              <button key={f} onClick={() => setGallFilter(f)} style={{ background: gallFilter === f ? C.terra : 'transparent', color: gallFilter === f ? C.cream : C.espresso, border: `1px solid ${gallFilter === f ? C.terra : C.border}`, padding: '0.45rem 1rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 500, transition: 'all 0.2s' }}>
-                {f === 'all' ? 'All' : f === 'lash' ? 'Lash Extensions' : 'Facials'}
-              </button>
-            ))}
-          </div>
-        </div>
-        <div className="gallery-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
-          {items.map(g => (
-            <div key={g.id} style={{ overflow: 'hidden', backgroundColor: C.card, aspectRatio: '4/5', position: 'relative', cursor: 'pointer' }}>
-              <img src={g.src} alt={g.alt} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.5s ease' }}
-                onMouseEnter={e => (e.currentTarget.style.transform = 'scale(1.04)')}
-                onMouseLeave={e => (e.currentTarget.style.transform = 'scale(1)')} />
-              <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'linear-gradient(to top, rgba(28,20,18,0.5) 0%, transparent 60%)', padding: '1.25rem 1rem 0.85rem' }}>
-                <span style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: C.gold }}>{g.type === 'lash' ? 'Lash Extensions' : 'Facial Treatment'}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* Loyalty */
-function LoyaltySection({ setPopup }: { setPopup: (b: boolean) => void }) {
+function LoyaltySection() {
   const [stamped, setStamped] = useState(3)
   return (
     <section style={{ padding: 'clamp(4rem,8vw,7rem) 0', backgroundColor: C.cream }}>
@@ -345,8 +361,8 @@ function LoyaltySection({ setPopup }: { setPopup: (b: boolean) => void }) {
             <p style={{ color: C.muted, lineHeight: 1.8, marginTop: '1.25rem', marginBottom: '2rem', fontSize: '0.95rem' }}>
               Every appointment brings you closer to a complimentary treatment. Our digital loyalty card is tracked automatically — just keep booking and we'll take care of the rest.
             </p>
-            <button onClick={() => setPopup(true)} style={primaryBtn}>Sign Up for Updates</button>
-          </div>
+                  <button onClick={() => {}} style={outlineBtn}>Learn More</button>
+                </div>
           <div style={{ backgroundColor: C.card, padding: '2.5rem', border: `1px solid ${C.border}` }}>
             <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.muted, marginBottom: '0.75rem' }}>Your Progress</div>
             <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.35rem', marginBottom: '1.75rem' }}>Talau Loyalty Card</div>
@@ -381,11 +397,11 @@ function LoyaltySection({ setPopup }: { setPopup: (b: boolean) => void }) {
 /* CTA Banner */
 function CTABanner({ go }: { go: (p: Page) => void }) {
   return (
-    <div style={{ backgroundColor: C.terra, padding: 'clamp(2.5rem,5vw,4rem) 2rem', textAlign: 'center' }}>
-      <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.5rem,3vw,2.2rem)', color: C.cream, marginBottom: '1.25rem', lineHeight: 1.2 }}>
+    <div style={{ backgroundColor: C.card, padding: 'clamp(2.5rem,5vw,4rem) 2rem', textAlign: 'center', border: `1px solid ${C.border}` }}>
+      <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.5rem,3vw,2.2rem)', color: C.espresso, marginBottom: '1.25rem', lineHeight: 1.2 }}>
         Ready for your next appointment?
       </div>
-      <button onClick={() => go('booking')} style={{ backgroundColor: C.cream, color: C.terra, border: 'none', padding: '0.85rem 2.5rem', fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
+      <button onClick={() => go('booking')} style={{ backgroundColor: C.terra, color: C.lightText, border: 'none', padding: '0.85rem 2.5rem', fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
         Book Now
       </button>
     </div>
@@ -399,22 +415,22 @@ function MissionSection({ go }: { go: (p: Page) => void }) {
       <div style={{ ...pageWrap }}>
         <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'center' }}>
           <div style={{ position: 'relative' }}>
-            <img src="https://images.unsplash.com/photo-1779056904689-ff99fd0045a4?w=700&h=850&fit=crop&auto=format" alt="Luxury skincare products on marble counter" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
-            <div style={{ position: 'absolute', bottom: '-1.5rem', right: '-1.5rem', backgroundColor: C.terra, padding: '1.5rem', maxWidth: 200 }}>
-              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.05rem', color: C.cream, lineHeight: 1.3 }}>Your comfort is our priority</div>
+            <img src={galleryImageFour} alt="Luxury skincare and beauty products arranged in a polished studio setting" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
+            <div style={{ position: 'absolute', bottom: '-1.5rem', right: '-1.5rem', backgroundColor: C.cream, padding: '1.5rem', maxWidth: 200, borderLeft: `3px solid ${C.gold}` }}>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.05rem', color: C.espresso, lineHeight: 1.3 }}>Your comfort is our priority</div>
             </div>
           </div>
           <div>
             <SectionLabel>Our Story</SectionLabel>
-            <SectionHeading light>Where skill meets<br /><em>soul.</em></SectionHeading>
+            <SectionHeading>Where skill meets<br /><em>soul.</em></SectionHeading>
             <div style={{ width: 48, height: 1, backgroundColor: C.gold, margin: '1.5rem 0' }} />
-            <p style={{ color: 'rgba(245,239,231,0.72)', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
-              Talau Beauty Collective was born from a belief that every client deserves to feel genuinely seen and cared for. Founded by Angelina TalauBrown, the studio blends technical excellence with a warm, unhurried approach — no rush, no compromise.
+            <p style={{ color: C.muted, lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '1.25rem' }}>
+              Talau Beauty Collective was born from a belief that every client deserves to feel genuinely seen and cared for. Founded by Talau Beauty Collective, the studio blends technical excellence with a warm, unhurried approach — no rush, no compromise.
             </p>
-            <p style={{ color: 'rgba(245,239,231,0.72)', lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '2rem' }}>
+            <p style={{ color: C.muted, lineHeight: 1.85, fontSize: '0.95rem', marginBottom: '2rem' }}>
               From classic lash sets to transformative facials, every treatment is tailored to your natural features and lifestyle. We hold our certifications not just as credentials, but as a commitment to your safety and trust.
             </p>
-            <button onClick={() => go('about')} style={{ ...outlineBtn, color: C.cream, borderColor: 'rgba(245,239,231,0.35)' }}>
+            <button onClick={() => go('about')} style={{ ...outlineBtn, color: C.espresso, borderColor: C.border }}>
               Read Our Story
             </button>
           </div>
@@ -480,13 +496,13 @@ function ReviewsPreview({ go }: { go: (p: Page) => void }) {
 function AboutPage({ go }: { go: (p: Page) => void }) {
   return (
     <div>
-      <PageHero title="About Talau" sub="The story behind the studio" img="https://images.unsplash.com/photo-1767360963892-3353defd6584?w=1400&h=600&fit=crop&auto=format" />
+      <PageHero title="About Talau" sub="The story behind the studio" img="src/imports/photo_2026-08-06_21-18-25.jpg" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
           <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'start' }}>
             <div>
               <SectionLabel>Our Founder</SectionLabel>
-              <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.8rem,3vw,2.6rem)', marginBottom: '1.5rem', lineHeight: 1.15 }}>Angelina TalauBrown</h2>
+              <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.8rem,3vw,2.6rem)', marginBottom: '1.5rem', lineHeight: 1.15 }}>Angelina - Lash Beauty Collective Founder</h2>
               <p style={{ color: C.muted, lineHeight: 1.85, marginBottom: '1.25rem' }}>
                 Angelina built Talau Beauty Collective from a passion for precision and a love for people. With formal certification in lash extension artistry and a commitment to continuous learning, she brings both technical skill and genuine warmth to every appointment.
               </p>
@@ -498,8 +514,8 @@ function AboutPage({ go }: { go: (p: Page) => void }) {
               </p>
               <button onClick={() => go('booking')} style={primaryBtn}>Book with Angelina</button>
             </div>
-            <div>
-              <img src="https://images.unsplash.com/photo-1761718210055-e83ca7e2c9ad?w=700&h=850&fit=crop&auto=format" alt="Beauty treatment in progress" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
+            <div style={{ width: '100%', maxWidth: 460, aspectRatio: '3 / 4', borderRadius: '1rem', overflow: 'hidden', boxShadow: '0 24px 50px rgba(28,20,18,0.08)', margin: '0 auto' }}>
+              <img src={aboutImage} alt="Certificate portrait" style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center', display: 'block', backgroundColor: C.card }} />
             </div>
           </div>
         </div>
@@ -516,15 +532,49 @@ function LashPage({ go }: { go: (p: Page) => void }) {
       <PageHero title="Lash Extensions" sub="Fuller, longer, beautifully natural" img="https://images.unsplash.com/photo-1612864271882-5107e9e3b0ce?w=1400&h=600&fit=crop&auto=format" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
-          <SectionLabel>Services & Pricing</SectionLabel>
-          <SectionHeading>Lash Extension Menu</SectionHeading>
-          <p style={{ color: C.muted, maxWidth: 560, lineHeight: 1.8, marginTop: '1rem', marginBottom: '3rem' }}>All lash sets use premium, cruelty-free materials. Patch tests are available on request. Pricing is guide-only — your exact quote will be confirmed at consultation.</p>
-          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '3rem' }}>
+          <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1.05fr 0.95fr', gap: '2rem', alignItems: 'stretch', marginBottom: '3rem' }}>
+            <div style={{ backgroundColor: C.card, padding: 'clamp(1.5rem,3vw,2rem)', border: `1px solid ${C.border}`, boxShadow: '0 20px 45px rgba(28,20,18,0.04)' }}>
+              <SectionLabel>Services & Pricing</SectionLabel>
+              <SectionHeading>Current Fresha menu</SectionHeading>
+              <p style={{ color: C.muted, maxWidth: 620, lineHeight: 1.8, marginTop: '1rem' }}>
+                Every set is customised to your eye shape, desired finish, and comfort level. This menu reflects the current services and pricing available through Fresha.
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', marginTop: '1.5rem' }}>
+                {['Premium materials', 'Patch tests on request', 'NZ$30 booking deposit'].map(item => (
+                  <span key={item} style={{ padding: '0.45rem 0.8rem', border: `1px solid ${C.border}`, backgroundColor: C.cream, fontSize: '0.72rem', letterSpacing: '0.08em', textTransform: 'uppercase', color: C.muted }}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div style={{ background: 'linear-gradient(135deg, rgba(248,241,232,0.95), rgba(255,255,255,0.95))', padding: 'clamp(1.5rem,3vw,2rem)', border: `1px solid ${C.border}` }}>
+              <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.6rem' }}>Booking Note</div>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.25rem', marginBottom: '0.8rem' }}>A calm, polished experience from start to finish</div>
+              <p style={{ color: C.muted, lineHeight: 1.8, fontSize: '0.9rem' }}>
+                Please arrive with clean, makeup-free lashes and allow a little extra time if you are trying a new style or needing a removal before a fresh set.
+              </p>
+              <button onClick={() => go('booking')} style={{ ...primaryBtn, marginTop: '1.25rem' }}>Book an Appointment</button>
+            </div>
+          </div>
+
+          <div style={{ marginBottom: '1rem' }}>
+            <SectionLabel>Featured Services</SectionLabel>
+            <SectionHeading>Choose your ideal finish</SectionHeading>
+          </div>
+          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem', marginBottom: '2rem' }}>
             {LASH_SERVICES.map(s => <ServiceCard key={s.name} s={s} go={go} />)}
           </div>
-          <div style={{ backgroundColor: C.card, padding: '2rem', borderLeft: `3px solid ${C.gold}`, maxWidth: 580 }}>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.5rem' }}>Good to Know</div>
-            <p style={{ fontSize: '0.88rem', color: C.muted, lineHeight: 1.75 }}>A $30 deposit is required to secure your booking. Please arrive with clean, makeup-free lashes. Late arrivals (15+ min) may need to reschedule.</p>
+          <div className="services-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1rem' }}>
+            {[
+              ['Patch tests', 'Available on request for sensitive eyes or first-time clients.'],
+              ['Retention', 'Infills every 2–3 weeks keep your set looking fresh and full.'],
+              ['Aftercare', 'Simple aftercare advice helps your lash set last longer and stay healthy.'],
+            ].map(([title, body]) => (
+              <div key={title} style={{ backgroundColor: C.card, padding: '1.2rem', border: `1px solid ${C.border}` }}>
+                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1rem', marginBottom: '0.45rem' }}>{title}</div>
+                <div style={{ fontSize: '0.8rem', color: C.muted, lineHeight: 1.7 }}>{body}</div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -639,14 +689,14 @@ function BookingPage() {
           <SectionLabel>Step 1</SectionLabel>
           <SectionHeading>Choose a time</SectionHeading>
           <p style={{ color: C.muted, maxWidth: 500, margin: '1rem auto 2.5rem', lineHeight: 1.8 }}>
-            Appointments are available Tuesday–Saturday. A $30 deposit is required to secure your booking. New clients receive 15% off — mention your signup code when booking.
+            Appointments are available Tuesday–Saturday. A $30 deposit is required to secure your booking.
           </p>
           <div style={{ backgroundColor: C.card, padding: 'clamp(2rem,5vw,4rem)', border: `1px solid ${C.border}`, marginBottom: '2.5rem' }}>
             <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.3rem', marginBottom: '1rem' }}>Online Booking</div>
             <p style={{ color: C.muted, fontSize: '0.9rem', lineHeight: 1.7, marginBottom: '1.75rem' }}>
               Click below to open the live booking calendar. Select your service, preferred date, and time — a confirmation will be sent by email with your deposit instructions.
             </p>
-            <a href="mailto:angtalaubrown@gmail.com?subject=Booking%20Request" style={{ display: 'inline-block', backgroundColor: C.terra, color: C.cream, padding: '0.875rem 2.5rem', fontSize: '0.8rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
+            <a href="https://www.fresha.com/a/talau-beauty-collective-auckland-10-jolson-road-ge8ux1qh" style={{ display: 'inline-block', backgroundColor: C.terra, color: C.lightText, padding: '0.875rem 2.5rem', fontSize: '0.8rem', letterSpacing: '0.14em', textTransform: 'uppercase', textDecoration: 'none', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
               Request an Appointment →
             </a>
           </div>
@@ -681,7 +731,7 @@ function ReviewsPage() {
             </div>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               {(['all', 'lash', 'facials'] as const).map(f => (
-                <button key={f} onClick={() => setFilter(f)} style={{ background: filter === f ? C.terra : 'transparent', color: filter === f ? C.cream : C.espresso, border: `1px solid ${filter === f ? C.terra : C.border}`, padding: '0.4rem 0.9rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", transition: 'all 0.2s' }}>
+                <button key={f} onClick={() => setFilter(f)} style={{ background: filter === f ? C.terra : 'transparent', color: filter === f ? C.lightText : C.espresso, border: `1px solid ${filter === f ? C.terra : C.border}`, padding: '0.4rem 0.9rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", transition: 'all 0.2s' }}>
                   {f === 'all' ? 'All' : f === 'lash' ? 'Lash' : 'Facials'}
                 </button>
               ))}
@@ -701,19 +751,28 @@ function ReviewsPage() {
 function CertificatesPage() {
   return (
     <div>
-      <PageHero title="Certificates" sub="Our qualifications, your peace of mind" img="https://images.unsplash.com/photo-1773565744218-d8d11de58362?w=1400&h=600&fit=crop&auto=format" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
+          <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '3rem' }}>
+            <div style={{ width: 'min(520px, 100%)', border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
+              <img src={certificateHeroImage} alt="Certificate image for Angelina Talau-Brown" style={{ width: '100%', height: 'auto', objectFit: 'contain', display: 'block' }} />
+              <div style={{ padding: '1.5rem' }}>
+                <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Qualification Snapshot</div>
+                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.6rem', marginBottom: '0.5rem' }}>Angelina Talau-Brown</div>
+                <div style={{ fontSize: '0.95rem', color: C.muted, lineHeight: 1.8 }}>A visual introduction to the professional certificates and qualifications that underpin safe, skilled and client-focused beauty care.</div>
+              </div>
+            </div>
+          </div>
           <div style={{ textAlign: 'center', maxWidth: 620, margin: '0 auto 3.5rem' }}>
-            <SectionLabel>Credentials</SectionLabel>
-            <SectionHeading>Fully certified &amp; insured</SectionHeading>
-            <p style={{ color: C.muted, lineHeight: 1.8, marginTop: '1rem' }}>Angelina TalauBrown holds formal qualifications in lash artistry, Barbicide hygiene certification, and Shear Haven domestic violence awareness training — ensuring every client receives professional, safe, and considered care.</p>
+            <SectionLabel>Certificates</SectionLabel>
+            <SectionHeading>Professional qualifications you can trust</SectionHeading>
+            <p style={{ color: C.muted, lineHeight: 1.8, marginTop: '1rem' }}>Angelina Talau-Brown is qualified in lash artistry, hygiene certification, and safety training. These credentials demonstrate her commitment to professional standards, client wellbeing, and careful, confident service.</p>
           </div>
 
           <div className="cert-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '2rem' }}>
-            {/* Lash cert */}
+            {/* Lash certification */}
             <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={lashCertImage} alt="Certificate of Completion — Angelina TalauBrown, 1:1 Lash Intro Course, Tiare Beauty 2023" style={{ width: '100%', height: 280, display: 'block', objectFit: 'contain', backgroundColor: '#fff', padding: '0.9rem' }} />
+              <img src={lashCertImage} alt="Lash Extension Certification for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
               <div style={{ padding: '1.25rem 1.5rem' }}>
                 <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Lash Extension Certification</div>
                 <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>1:1 Lash Intro Course</div>
@@ -721,9 +780,9 @@ function CertificatesPage() {
               </div>
             </div>
 
-            {/* Barbicide cert */}
+            {/* Barbicide certification */}
             <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={barbicideCertImage} alt="Barbicide Certification" style={{ width: '100%', height: 280, display: 'block', objectFit: 'contain', backgroundColor: '#fff', padding: '0.9rem' }} />
+              <img src={barbicideCertImage} alt="Barbicide certification for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
               <div style={{ padding: '1.25rem 1.5rem' }}>
                 <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Hygiene Certification</div>
                 <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>Barbicide Certification</div>
@@ -731,26 +790,13 @@ function CertificatesPage() {
               </div>
             </div>
 
-            {/* Shear Haven */}
+            {/* Shear Haven certification */}
             <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={shearHavenCertImage} alt="Shear Haven Domestic Violence Training" style={{ width: '100%', height: 280, display: 'block', objectFit: 'contain', backgroundColor: '#fff', padding: '0.9rem' }} />
+              <img src={shearHavenCertImage} alt="Shear Haven training certificate for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
               <div style={{ padding: '1.25rem 1.5rem' }}>
                 <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Awareness Training</div>
                 <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>Domestic Violence Training</div>
                 <div style={{ fontSize: '0.82rem', color: C.muted }}>Shear Haven Certified — creating a safe space for all clients</div>
-              </div>
-            </div>
-
-            {/* Insurance placeholder */}
-            <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <div style={{ height: 200, backgroundColor: '#2a3a2a', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: '0.75rem' }}>
-                <div style={{ fontSize: '3rem' }}>🛡️</div>
-                <div style={{ color: '#fff', fontSize: '0.7rem', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Public Liability</div>
-              </div>
-              <div style={{ padding: '1.25rem 1.5rem' }}>
-                <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Insurance</div>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>Public Liability Insured</div>
-                <div style={{ fontSize: '0.82rem', color: C.muted }}>Full professional indemnity and public liability cover</div>
               </div>
             </div>
           </div>
@@ -766,7 +812,7 @@ function ContactPage() {
   const [sent, setSent] = useState(false)
   return (
     <div>
-      <PageHero title="Get in Touch" sub="We'd love to hear from you" img="https://images.unsplash.com/photo-1767360963892-3353defd6584?w=1400&h=600&fit=crop&auto=format" />
+      <PageHero title="Get in Touch" sub="We'd love to hear from you" img="src/imports/Landscapetbc.png" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
           <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem' }}>
@@ -832,27 +878,32 @@ function PageHero({ title, sub, img }: { title: string; sub: string; img: string
   return (
     <div style={{ position: 'relative', height: 320, overflow: 'hidden', backgroundColor: C.card }}>
       <img src={img} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(28,20,18,0.65) 0%, rgba(28,20,18,0.2) 100%)' }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(45,39,34,0.08) 0%, rgba(45,39,34,0.03) 100%)' }} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'clamp(2rem,5vw,4rem) clamp(2rem,6vw,6rem)' }}>
         <div style={{ fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.6rem' }}>{sub}</div>
-        <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2rem,4vw,3.2rem)', color: C.cream, lineHeight: 1.1 }}>{title}</h1>
+        <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2rem,4vw,3.2rem)', color: C.lightText, lineHeight: 1.1 }}>{title}</h1>
       </div>
     </div>
   )
 }
 
-function ServiceCard({ s, go }: { s: { name: string; desc: string; price: string; duration: string }; go: (p: Page) => void }) {
+function ServiceCard({ s, go }: { s: { name: string; desc: string; price: string; duration: string; category?: string; featured?: boolean }; go: (p: Page) => void }) {
   return (
-    <div style={{ backgroundColor: C.card, padding: '1.75rem', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem' }}>
+    <div style={{ background: 'linear-gradient(135deg, rgba(249,245,238,0.98), rgba(255,255,255,0.95))', padding: '1.75rem', border: `1px solid ${C.border}`, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1.25rem', boxShadow: '0 16px 40px rgba(28,20,18,0.04)' }}>
       <div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
-          <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', flex: 1, paddingRight: '1rem' }}>{s.name}</div>
-          <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', color: C.terra, flexShrink: 0 }}>{s.price}</div>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', marginBottom: '0.7rem' }}>
+          <div style={{ padding: '0.35rem 0.7rem', borderRadius: 999, backgroundColor: s.featured ? `${C.terra}16` : `${C.gold}16`, color: s.featured ? C.terra : C.gold, fontSize: '0.6rem', letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 600 }}>
+            {s.category ?? 'Signature Service'}
+          </div>
+          <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', color: C.gold, textTransform: 'uppercase' }}>{s.duration}</div>
         </div>
-        <div style={{ fontSize: '0.72rem', letterSpacing: '0.12em', color: C.gold, marginBottom: '0.75rem', textTransform: 'uppercase' }}>{s.duration}</div>
+        <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.15rem', marginBottom: '0.6rem' }}>{s.name}</div>
         <p style={{ fontSize: '0.87rem', color: C.muted, lineHeight: 1.7 }}>{s.desc}</p>
       </div>
-      <button onClick={() => go('booking')} style={{ ...outlineBtn, textAlign: 'center', fontSize: '0.72rem' }}>Book This →</button>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem' }}>
+        <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.25rem', color: C.terra }}>{s.price}</div>
+        <button onClick={() => go('booking')} style={{ ...outlineBtn, textAlign: 'center', fontSize: '0.72rem', padding: '0.6rem 1.1rem' }}>Book This →</button>
+      </div>
     </div>
   )
 }
@@ -877,11 +928,11 @@ function ReviewCard({ r }: { r: typeof REVIEWS[0] }) {
 
 /* ─────────────────────────── FOOTER ─────────────────────────── */
 
-function SiteFooter({ go, setPopup }: { go: (p: Page) => void; setPopup: (b: boolean) => void }) {
+function SiteFooter({ go }: { go: (p: Page) => void }) {
   const [footEmail, setFootEmail] = useState('')
   const [footDone, setFootDone]   = useState(false)
   return (
-    <footer style={{ backgroundColor: C.darkBg, color: C.cream, padding: 'clamp(3rem,7vw,6rem) 0 2rem' }}>
+    <footer style={{ backgroundColor: C.darkBg, color: C.espresso, padding: 'clamp(3rem,7vw,6rem) 0 2rem' }}>
       <div style={{ ...pageWrap }}>
         <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1.5fr', gap: '3rem', marginBottom: '3.5rem' }}>
           <div>
@@ -892,8 +943,8 @@ function SiteFooter({ go, setPopup }: { go: (p: Page) => void; setPopup: (b: boo
                 <div style={{ fontSize: '0.55rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: C.muted }}>Beauty Collective</div>
               </div>
             </div>
-            <p style={{ fontSize: '0.84rem', color: 'rgba(245,239,231,0.6)', lineHeight: 1.8, maxWidth: 260, marginBottom: '1.5rem' }}>Premium lash extensions and facial treatments in Auckland. Certified, caring, and here for you.</p>
-            <div style={{ fontSize: '0.82rem', color: 'rgba(245,239,231,0.55)', lineHeight: 1.9 }}>
+            <p style={{ fontSize: '0.84rem', color: C.muted, lineHeight: 1.8, maxWidth: 260, marginBottom: '1.5rem' }}>Premium lash extensions and facial treatments in Auckland. Certified, caring, and here for you.</p>
+            <div style={{ fontSize: '0.82rem', color: C.muted, lineHeight: 1.9 }}>
               <div>📍 Auckland, New Zealand</div>
               <div>📧 angtalaubrown@gmail.com</div>
             </div>
@@ -901,7 +952,7 @@ function SiteFooter({ go, setPopup }: { go: (p: Page) => void; setPopup: (b: boo
           <div>
             <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Navigate</div>
             {([['About', 'about'], ['Services', 'services-lash'], ['Booking', 'booking'], ['Reviews', 'reviews'], ['Certificates', 'certificates'], ['Contact', 'contact']] as [string, Page][]).map(([l, p]) => (
-              <button key={p} onClick={() => go(p)} style={{ display: 'block', background: 'none', border: 'none', color: 'rgba(245,239,231,0.65)', fontSize: '0.84rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.2rem 0', textAlign: 'left', transition: 'color 0.2s' }}>
+              <button key={p} onClick={() => go(p)} style={{ display: 'block', background: 'none', border: 'none', color: C.espresso, fontSize: '0.84rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.2rem 0', textAlign: 'left', transition: 'color 0.2s' }}>
                 {l}
               </button>
             ))}
@@ -910,38 +961,38 @@ function SiteFooter({ go, setPopup }: { go: (p: Page) => void; setPopup: (b: boo
             <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Hours</div>
             {[['Tue – Fri', '10am – 6pm'], ['Saturday', '9am – 4pm'], ['Sun & Mon', 'Closed']].map(([d, h]) => (
               <div key={d} style={{ marginBottom: '0.6rem' }}>
-                <div style={{ fontSize: '0.82rem', color: 'rgba(245,239,231,0.65)', lineHeight: 1.6 }}>{d}</div>
+                <div style={{ fontSize: '0.82rem', color: C.espresso, lineHeight: 1.6 }}>{d}</div>
                 <div style={{ fontSize: '0.78rem', color: C.muted }}>{h}</div>
               </div>
             ))}
             <div style={{ marginTop: '1.5rem', fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.75rem' }}>Policies</div>
             {(['Cancellation Policy', 'Hygiene Policy', 'Deposit Terms'] as const).map(p => (
-              <button key={p} onClick={() => go('services-policies')} style={{ display: 'block', background: 'none', border: 'none', color: 'rgba(245,239,231,0.55)', fontSize: '0.78rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.15rem 0', textAlign: 'left' }}>{p}</button>
+              <button key={p} onClick={() => go('services-policies')} style={{ display: 'block', background: 'none', border: 'none', color: C.muted, fontSize: '0.78rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.15rem 0', textAlign: 'left' }}>{p}</button>
             ))}
           </div>
           <div>
             <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Stay in the Loop</div>
-            <p style={{ fontSize: '0.82rem', color: 'rgba(245,239,231,0.6)', lineHeight: 1.7, marginBottom: '1rem' }}>Get your 15% new-client discount plus aftercare tips and first access to bookings.</p>
+            <p style={{ fontSize: '0.82rem', color: C.muted, lineHeight: 1.7, marginBottom: '1rem' }}>Get your 15% new-client discount plus aftercare tips and first access to bookings.</p>
             {footDone ? (
               <div style={{ fontSize: '0.85rem', color: C.gold }}>Thanks! Check your inbox ✓</div>
             ) : (
               <form onSubmit={e => { e.preventDefault(); setFootDone(true) }} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
                 <input type="email" required placeholder="your@email.com" value={footEmail} onChange={e => setFootEmail(e.target.value)}
-                  style={{ padding: '0.7rem 0.875rem', background: 'rgba(245,239,231,0.07)', border: '1px solid rgba(245,239,231,0.15)', color: C.cream, fontSize: '0.84rem', outline: 'none', fontFamily: "'Outfit', sans-serif" }} />
-                <button type="submit" style={{ backgroundColor: C.terra, color: C.cream, border: 'none', padding: '0.7rem', fontSize: '0.74rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
+                  style={{ padding: '0.7rem 0.875rem', background: 'rgba(249,245,238,0.14)', border: `1px solid ${C.border}`, color: C.espresso, fontSize: '0.84rem', outline: 'none', fontFamily: "'Outfit', sans-serif" }} />
+                <button type="submit" style={{ backgroundColor: C.terra, color: C.lightText, border: 'none', padding: '0.7rem', fontSize: '0.74rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
                   Claim 15% Off
                 </button>
               </form>
             )}
           </div>
         </div>
-        <div style={{ borderTop: '1px solid rgba(245,239,231,0.1)', paddingTop: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ fontSize: '0.75rem', color: 'rgba(245,239,231,0.35)' }}>
+        <div style={{ borderTop: '1px solid rgba(45,39,34,0.08)', paddingTop: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+          <div style={{ fontSize: '0.75rem', color: C.muted }}>
             © {new Date().getFullYear()} Talau Beauty Collective. Auckland, New Zealand.
           </div>
           <div style={{ display: 'flex', gap: '1.25rem' }}>
             {['Instagram', 'Facebook'].map(s => (
-              <span key={s} style={{ fontSize: '0.75rem', color: 'rgba(245,239,231,0.45)', cursor: 'pointer', letterSpacing: '0.05em' }}>{s}</span>
+              <span key={s} style={{ fontSize: '0.75rem', color: C.muted, cursor: 'pointer', letterSpacing: '0.05em' }}>{s}</span>
             ))}
           </div>
         </div>
@@ -953,12 +1004,15 @@ function SiteFooter({ go, setPopup }: { go: (p: Page) => void; setPopup: (b: boo
 /* ─────────────────────────── DATA ─────────────────────────── */
 
 const LASH_SERVICES = [
-  { name: 'Classic Full Set', desc: 'One extension per natural lash for a natural, defined look. Perfect for first-time extension clients.', price: 'From $120', duration: '90 – 120 min' },
-  { name: 'Classic Infill', desc: 'Top up your classic set every 2–3 weeks to maintain that full, polished finish.', price: 'From $65', duration: '60 – 75 min' },
-  { name: 'Volume Full Set', desc: 'Fans of 2–6 fine extensions per natural lash for a glamorous, fluffy look.', price: 'From $160', duration: '120 – 150 min' },
-  { name: 'Volume Infill', desc: 'Keep your volume set looking its best with a regular infill appointment.', price: 'From $80', duration: '75 – 90 min' },
-  { name: 'Mega Volume Full Set', desc: 'Maximum drama with the densest fans available. Bold, striking, and undeniably gorgeous.', price: 'From $195', duration: '150 – 180 min' },
-  { name: 'Lash Removal', desc: 'Safe, professional removal of extension sets with no damage to natural lashes.', price: '$25', duration: '20 – 30 min' },
+  { category: 'Featured on Fresha', featured: true, name: 'Removal Before New Set', desc: 'A quick removal service before your next set so your appointment starts smoothly and comfortably.', price: 'NZ$15', duration: '20 min' },
+  { category: 'Featured on Fresha', featured: true, name: 'Lash Removal Only', desc: 'Safe, professional removal of an existing set with no damage to your natural lashes.', price: 'NZ$25', duration: '20 min' },
+  { category: 'Featured on Fresha', featured: true, name: 'Foreign Lash Removal', desc: 'Ideal for removing a different lash style or previous set before a fresh application.', price: 'NZ$30', duration: '30 min' },
+  { category: 'Featured on Fresha', featured: true, name: 'Hybrid', desc: 'A beautifully balanced mix of classic and volume for a softly defined, fuller effect.', price: 'NZ$77', duration: '1 hr 25 min' },
+  { category: 'Signature Sets', name: 'Classic Full Set', desc: 'One extension per natural lash for a natural, defined look. Perfect for first-time extension clients.', price: 'From NZ$120', duration: '90 – 120 min' },
+  { category: 'Signature Sets', name: 'Classic Infill', desc: 'Top up your classic set every 2–3 weeks to maintain that full, polished finish.', price: 'From NZ$65', duration: '60 – 75 min' },
+  { category: 'Signature Sets', name: 'Volume Full Set', desc: 'Fans of 2–6 fine extensions per natural lash for a glamorous, fluffy look.', price: 'From NZ$160', duration: '120 – 150 min' },
+  { category: 'Signature Sets', name: 'Volume Infill', desc: 'Keep your volume set looking its best with a regular infill appointment.', price: 'From NZ$80', duration: '75 – 90 min' },
+  { category: 'Signature Sets', name: 'Mega Volume Full Set', desc: 'Maximum drama with the densest fans available. Bold, striking, and undeniably gorgeous.', price: 'From NZ$195', duration: '150 – 180 min' },
 ]
 
 const FACIAL_SERVICES = [

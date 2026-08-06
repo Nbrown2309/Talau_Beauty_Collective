@@ -10,8 +10,8 @@
 }
 
 body {
-  background-color: #F5EFE7;
-  color: #1C1412;
+  background-color: #FBF6F0;
+  color: #2D2722;
   font-family: 'Outfit', sans-serif;
 }
 
@@ -21,7 +21,7 @@ body {
 
 ::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(28,20,18,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(45,39,34,0.18); border-radius: 3px; }
 
 @keyframes fadeSlideIn {
   from { opacity: 0; transform: translateY(6px); }
