@@ -895,12 +895,6 @@ const LASH_SERVICES = [
   { name: 'Lash Removal', desc: 'Safe, professional removal of extension sets with no damage to natural lashes.', price: '$25', duration: '20 – 30 min' },
 ]
 
-const FACIAL_SERVICES = [
-  { name: 'Express Facial', desc: 'A quick but thorough cleanse, exfoliation, and mask — perfect for a lunchtime glow-up.', price: 'From $65', duration: '30 min' },
-  { name: 'Signature Facial', desc: 'Our full facial experience: double cleanse, steam, extractions, mask, and moisturiser tailored to your skin.', price: 'From $110', duration: '60 min' },
-  { name: 'Hydrating Facial', desc: 'Intensive moisture treatment for dry or dehydrated skin. Leaves you plump and radiant.', price: 'From $120', duration: '60 min' },
-  { name: 'Anti-Ageing Facial', desc: 'Firming and brightening treatment focusing on fine lines, texture, and skin tone.', price: 'From $130', duration: '75 min' },
-]
 
 const REVIEWS = [
   { name: 'Sophie M.', text: 'Angelina is absolutely incredible — my lashes have never looked this good. She takes so much care and the studio feels so welcoming.', service: 'Volume Full Set', type: 'lash', platform: 'Google' },
@@ -909,23 +903,6 @@ const REVIEWS = [
   { name: 'Rachel K.', text: 'I was nervous as a first timer but Angelina put me at ease immediately. The result was beautiful and so natural.', service: 'Classic Full Set', type: 'lash', platform: 'Google' },
   { name: 'Hannah W.', text: 'Amazing experience from start to finish. The studio is so calm and Angelina really listens to what you want.', service: 'Hydrating Facial', type: 'facials', platform: 'Google' },
   { name: 'Leilani F.', text: 'My go-to for lashes. Always on time, always perfect, always kind. Truly a gem of a salon.', service: 'Volume Infill', type: 'lash', platform: 'Facebook' },
-]
-
-const AFTERCARE = [
-  { icon: '💧', title: 'Keep them dry for 24 hours', body: 'Avoid water, steam, and sweat for the first 24 hours after your appointment to allow the adhesive to cure fully.' },
-  { icon: '🛁', title: 'Cleanse gently every day', body: 'Use an oil-free lash cleanser daily. Dirty lashes reduce retention and can cause infections.' },
-  { icon: '🙅', title: 'Avoid oil-based products', body: 'Oil breaks down lash adhesive. Check your makeup remover and moisturiser labels — anything near your eyes should be oil-free.' },
-  { icon: '🌊', title: 'Skip the sauna & pool', body: 'Chlorine and prolonged heat exposure weaken the bond. Protect your lashes when swimming or in saunas.' },
-  { icon: '🪮', title: 'Brush daily', body: 'Use your spoolie to gently brush lashes each morning. Never pick or pull — let them shed naturally.' },
-]
-
-const FAQS = [
-  { q: 'How long do lash extensions last?', a: 'With proper aftercare, a full set will look great for 3–4 weeks. Infills every 2–3 weeks keep them full and tidy.' },
-  { q: 'Will extensions damage my natural lashes?', a: 'No — when applied correctly and maintained properly, lash extensions cause no damage. Picking or rubbing them can cause breakage, which is why aftercare matters.' },
-  { q: 'Can I wear mascara on my extensions?', a: 'You don\'t need to — but if you do, use only water-based, extension-safe mascara on the tips only. Never use oil-based or waterproof mascara.' },
-  { q: 'What affects lash retention?', a: 'Oily skin, hormonal changes, heat, humidity, sleeping on your face, and using the wrong products can all reduce retention. Good aftercare makes the biggest difference.' },
-  { q: 'Do I need a patch test?', a: 'If you have sensitive eyes or skin, we recommend a patch test 24–48 hours before your appointment. Just reach out to book one — it\'s complimentary.' },
-  { q: 'When should I get an infill vs. a new set?', a: 'If you have more than 50% of your extensions remaining, an infill is sufficient. Below 50%, a full set will give you the best result.' },
 ]
 
 const POLICIES = [
