@@ -1,0 +1,17 @@
+{
+  "title": "Talau Beauty Collective",
+  "description": "Enables beauty clients to book lash and facial treatments online, view services and reviews, access loyalty rewards, and receive exclusive discounts via email signup.",
+  "robots": {
+    "index": false
+  },
+  "openGraph": {
+    "image": "/social-share.png"
+  },
+  "customScripts": {
+    "headEnd": "<link rel=\"icon\" type=\"image/png\" sizes=\"32x32\" href=\"/favicon.png\" /><link rel=\"icon\" type=\"image/png\" sizes=\"16x16\" href=\"/favicon-16x16.png\" /><link rel=\"apple-touch-icon\" sizes=\"180x180\" href=\"/apple-touch-icon.png\" /><meta name=\"theme-color\" content=\"#B8694A\" />"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
