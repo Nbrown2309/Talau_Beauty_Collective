@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react'
 import galleryImageOne from '@/imports/IMG_3253.jpg'
 import galleryImageTwo from '@/imports/IMG_3254.jpg'
 import galleryImageThree from '@/imports/IMG_3255.jpg'
-import galleryImageFour from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.jpg'
-import galleryImageFive from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.jpg'
+import galleryImageFour from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.jpg'
+import galleryImageFive from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.jpg'
 import aboutImage from '@/imports/certificates/P1110722.jpg'
 import certificateHeroImage from '@/imports/certificates/P1110722.jpg'
 import lashCertImage from '@/imports/certificates/lash-extension-certification.png'
@@ -210,7 +210,6 @@ function HomePage({ go }: { go: (p: Page) => void }) {
     <>
       <HeroSection go={go} />
       <LoyaltySection />
-      <CTABanner go={go} />
       <MissionSection go={go} />
       <StudioGallery />
       <CertPreview go={go} />
@@ -323,7 +322,7 @@ function HeroSection({ go }: { go: (p: Page) => void }) {
           <button onClick={() => go('services-lash')} style={outlineBtn}>Our Services</button>
         </div>
         <div className="stats-row" style={{ display: 'flex', gap: '2.5rem', marginTop: '3.5rem' }}>
-          {[['200+', 'Happy Clients'], ['3+', 'Years Experience'], ['100%', 'Certified']].map(([n, l]) => (
+          {[ ['Luxury Service', 'Transforming your lash dreams into reality'], ['3', 'Years Experience'], ['100%', 'Certified']].map(([n, l]) => (
             <div key={l}>
               <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.9rem', color: C.terra }}>{n}</div>
               <div style={{ fontSize: '0.68rem', letterSpacing: '0.12em', textTransform: 'uppercase', color: C.muted, marginTop: 2 }}>{l}</div>
@@ -335,10 +334,7 @@ function HeroSection({ go }: { go: (p: Page) => void }) {
       <div className="hero-img" style={{ position: 'relative', backgroundColor: C.card, minHeight: 480, overflow: 'hidden' }}>
         <img src={galleryImageFive} alt="Close up of beautifully applied lash extensions in a calm studio setting" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to bottom, transparent 55%, rgba(45,39,34,0.08))' }} />
-        <div style={{ position: 'absolute', bottom: '2.5rem', left: '2rem', backgroundColor: C.cream, padding: '1rem 1.4rem', borderLeft: `3px solid ${C.gold}` }}>
-          <div style={{ fontSize: '0.62rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.muted, marginBottom: 4 }}>New clients</div>
-          <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.05rem' }}>15% off your first visit</div>
-        </div>
+
       </div>
     </section>
   )
@@ -392,16 +388,6 @@ function LoyaltySection() {
 
 /* CTA Banner */
 function CTABanner({ go }: { go: (p: Page) => void }) {
-  return (
-    <div style={{ backgroundColor: C.card, padding: 'clamp(2.5rem,5vw,4rem) 2rem', textAlign: 'center', border: `1px solid ${C.border}` }}>
-      <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(1.5rem,3vw,2.2rem)', color: C.espresso, marginBottom: '1.25rem', lineHeight: 1.2 }}>
-        Ready for your next appointment?
-      </div>
-      <button onClick={() => go('booking')} style={{ backgroundColor: C.terra, color: C.lightText, border: 'none', padding: '0.85rem 2.5rem', fontSize: '0.8rem', letterSpacing: '0.15em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
-        Book Now
-      </button>
-    </div>
-  )
 }
 
 /* Mission */
@@ -492,7 +478,7 @@ function ReviewsPreview({ go }: { go: (p: Page) => void }) {
 function AboutPage({ go }: { go: (p: Page) => void }) {
   return (
     <div>
-      <PageHero title="About Talau" sub="The story behind the studio" img="src/imports/photo_2026-08-06_21-18-25.jpg" />
+      <PageHero title="About Talau" sub="The story behind the studio" img="src/imports/lash_landscape.png" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
           <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'start' }}>
