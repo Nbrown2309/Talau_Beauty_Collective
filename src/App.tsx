@@ -4,6 +4,7 @@ import galleryImageTwo from '@/imports/IMG_3254.jpg'
 import galleryImageThree from '@/imports/IMG_3255.jpg'
 import galleryImageFour from '@/imports/DD8F4BEA-EE30-4B17-B00E-63A93FE5C702.jpg'
 import galleryImageFive from '@/imports/5411230D-8195-4D95-B233-42ECB67FA8A1.jpg'
+import lashLandscapeImage from '@/imports/lash_landscape.png'
 import aboutImage from '@/imports/certificates/P1110722.jpg'
 import certificateHeroImage from '@/imports/certificates/P1110722.jpg'
 import lashCertImage from '@/imports/certificates/lash-extension-certification.png'
@@ -386,10 +387,6 @@ function LoyaltySection() {
   )
 }
 
-/* CTA Banner */
-function CTABanner({ go }: { go: (p: Page) => void }) {
-}
-
 /* Mission */
 function MissionSection({ go }: { go: (p: Page) => void }) {
   return (
@@ -478,7 +475,7 @@ function ReviewsPreview({ go }: { go: (p: Page) => void }) {
 function AboutPage({ go }: { go: (p: Page) => void }) {
   return (
     <div>
-      <PageHero title="About Talau" sub="The story behind the studio" img="src/imports/lash_landscape.png" />
+      <PageHero title="About Talau" sub="The story behind the studio" img={lashLandscapeImage} fit="cover" position="center" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
           <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '5rem', alignItems: 'start' }}>
@@ -590,7 +587,7 @@ function BookingPage() {
 /* ─────────────────────────── REVIEWS ─────────────────────────── */
 
 function ReviewsPage() {
-  const [filter, setFilter] = useState<'all' | 'lash' | 'facials'>('all')
+  const [filter, setFilter] = useState<'all' | 'lash'>('all')
   const shown = filter === 'all' ? REVIEWS : REVIEWS.filter(r => r.type === filter)
   return (
     <div>
@@ -603,9 +600,9 @@ function ReviewsPage() {
               <span style={{ color: C.muted, fontSize: '0.85rem' }}>5.0 · {REVIEWS.length} reviews</span>
             </div>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
-              {(['all', 'lash', 'facials'] as const).map(f => (
+              {(['all', 'lash'] as const).map(f => (
                 <button key={f} onClick={() => setFilter(f)} style={{ background: filter === f ? C.terra : 'transparent', color: filter === f ? C.lightText : C.espresso, border: `1px solid ${filter === f ? C.terra : C.border}`, padding: '0.4rem 0.9rem', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", transition: 'all 0.2s' }}>
-                  {f === 'all' ? 'All' : f === 'lash' ? 'Lash' : 'Facials'}
+                  {f === 'all' ? 'All' : 'Lash'}
                 </button>
               ))}
             </div>
@@ -622,6 +619,46 @@ function ReviewsPage() {
 /* ─────────────────────────── CERTIFICATES ─────────────────────────── */
 
 function CertificatesPage() {
+  const [activeCert, setActiveCert] = useState<null | { src: string; alt: string; title: string }>(null)
+  const certItems = [
+    {
+      src: lashCertImage,
+      alt: 'Lash Extension Certification for Angelina Talau-Brown',
+      badge: 'Lash Extension Certification',
+      title: '1:1 Lash Intro Course',
+      meta: 'Issued by Tiare Beauty · 08 July 2023',
+    },
+    {
+      src: barbicideCertImage,
+      alt: 'Barbicide certification for Angelina Talau-Brown',
+      badge: 'Hygiene Certification',
+      title: 'Barbicide Certification',
+      meta: 'Infection prevention & hygiene standards',
+    },
+    {
+      src: shearHavenCertImage,
+      alt: 'Shear Haven training certificate for Angelina Talau-Brown',
+      badge: 'Awareness Training',
+      title: 'Domestic Violence Training',
+      meta: 'Shear Haven Certified — creating a safe space for all clients',
+    },
+  ]
+
+  useEffect(() => {
+    if (!activeCert) {
+      return
+    }
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActiveCert(null)
+      }
+    }
+
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [activeCert])
+
   return (
     <div>
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
@@ -643,38 +680,73 @@ function CertificatesPage() {
           </div>
 
           <div className="cert-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '2rem' }}>
-            {/* Lash certification */}
-            <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={lashCertImage} alt="Lash Extension Certification for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
-              <div style={{ padding: '1.25rem 1.5rem' }}>
-                <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Lash Extension Certification</div>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>1:1 Lash Intro Course</div>
-                <div style={{ fontSize: '0.82rem', color: C.muted }}>Issued by Tiare Beauty · 08 July 2023</div>
-              </div>
-            </div>
-
-            {/* Barbicide certification */}
-            <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={barbicideCertImage} alt="Barbicide certification for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
-              <div style={{ padding: '1.25rem 1.5rem' }}>
-                <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Hygiene Certification</div>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>Barbicide Certification</div>
-                <div style={{ fontSize: '0.82rem', color: C.muted }}>Infection prevention & hygiene standards</div>
-              </div>
-            </div>
-
-            {/* Shear Haven certification */}
-            <div style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden' }}>
-              <img src={shearHavenCertImage} alt="Shear Haven training certificate for Angelina Talau-Brown" style={{ width: '100%', height: 260, objectFit: 'cover', display: 'block' }} />
-              <div style={{ padding: '1.25rem 1.5rem' }}>
-                <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>Awareness Training</div>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>Domestic Violence Training</div>
-                <div style={{ fontSize: '0.82rem', color: C.muted }}>Shear Haven Certified — creating a safe space for all clients</div>
-              </div>
-            </div>
+            {certItems.map(cert => (
+              <button
+                key={cert.title}
+                type="button"
+                onClick={() => setActiveCert({ src: cert.src, alt: cert.alt, title: cert.title })}
+                style={{ border: `1px solid ${C.border}`, backgroundColor: C.card, overflow: 'hidden', textAlign: 'left', cursor: 'zoom-in', padding: 0 }}
+                aria-label={`Open full certificate: ${cert.title}`}
+              >
+                <div style={{ height: 280, backgroundColor: C.cream, padding: '0.9rem', borderBottom: `1px solid ${C.border}` }}>
+                  <img src={cert.src} alt={cert.alt} style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center', display: 'block' }} />
+                </div>
+                <div style={{ padding: '1.25rem 1.5rem' }}>
+                  <div style={{ fontSize: '0.65rem', letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.4rem' }}>{cert.badge}</div>
+                  <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', marginBottom: '0.35rem' }}>{cert.title}</div>
+                  <div style={{ fontSize: '0.82rem', color: C.muted }}>{cert.meta}</div>
+                </div>
+              </button>
+            ))}
           </div>
         </div>
       </section>
+
+      {activeCert && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeCert.title}
+          onClick={() => setActiveCert(null)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            backgroundColor: 'rgba(24,20,18,0.72)',
+            zIndex: 220,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 'clamp(1rem, 3vw, 2rem)',
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              width: 'min(1000px, 100%)',
+              maxHeight: '92vh',
+              backgroundColor: C.cream,
+              border: `1px solid ${C.border}`,
+              boxShadow: '0 30px 80px rgba(24,20,18,0.35)',
+              padding: '1rem',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+              <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.1rem', color: C.espresso }}>{activeCert.title}</div>
+              <button
+                type="button"
+                onClick={() => setActiveCert(null)}
+                style={{ background: 'none', border: `1px solid ${C.border}`, color: C.espresso, width: 32, height: 32, cursor: 'pointer', fontSize: '1rem' }}
+                aria-label="Close certificate preview"
+              >
+                ×
+              </button>
+            </div>
+            <div style={{ backgroundColor: '#fff', padding: '0.75rem' }}>
+              <img src={activeCert.src} alt={activeCert.alt} style={{ width: '100%', maxHeight: '78vh', objectFit: 'contain', objectPosition: 'center', display: 'block' }} />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -685,7 +757,7 @@ function ContactPage() {
   const [sent, setSent] = useState(false)
   return (
     <div>
-      <PageHero title="Get in Touch" sub="We'd love to hear from you" img="src/imports/Landscapetbc.png" />
+      <PageHero title="Get in Touch" sub="We'd love to hear from you" img="src/imports/talau_beauty_landscape.jpg" />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap }}>
           <div className="mission-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '4rem' }}>
@@ -747,10 +819,10 @@ function ContactPage() {
 
 /* ─────────────────────────── SHARED COMPONENTS ─────────────────────────── */
 
-function PageHero({ title, sub, img }: { title: string; sub: string; img: string }) {
+function PageHero({ title, sub, img, fit = 'cover', position = 'center' }: { title: string; sub: string; img: string; fit?: 'cover' | 'contain'; position?: string }) {
   return (
     <div style={{ position: 'relative', height: 320, overflow: 'hidden', backgroundColor: C.card }}>
-      <img src={img} alt={title} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+      <img src={img} alt={title} style={{ width: '100%', height: '100%', objectFit: fit, objectPosition: position, display: 'block' }} />
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to right, rgba(45,39,34,0.08) 0%, rgba(45,39,34,0.03) 100%)' }} />
       <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'clamp(2rem,5vw,4rem) clamp(2rem,6vw,6rem)' }}>
         <div style={{ fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.6rem' }}>{sub}</div>
