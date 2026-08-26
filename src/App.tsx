@@ -550,10 +550,52 @@ function PoliciesPage() {
 
 /* ─────────────────────────── BOOKING ─────────────────────────── */
 
+function BookingPageHero() {
+  const lashStrands = Array.from({ length: 18 }, (_, index) => ({
+    left: 8 + (index * 5.1),
+    top: 50 + (index % 5) * 7,
+    height: 42 + (index % 6) * 10,
+    width: 2.2 + (index % 3) * 0.7,
+    rotation: -38 + index * 4.2,
+    delay: (index * 0.16).toFixed(2),
+    opacity: 0.3 + (index % 5) * 0.12,
+  }))
+
+  return (
+    <div className="booking-hero-video" style={{ position: 'relative', height: 320, overflow: 'hidden', backgroundColor: C.card }}>
+      <div className="booking-hero-bg" style={{ position: 'absolute', inset: 0, backgroundImage: `url(${lashLandscapeImage})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'saturate(1.08) contrast(1.04)' }} />
+      <div className="booking-hero-vignette" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(23,19,17,0.18) 0%, rgba(23,19,17,0.08) 35%, rgba(23,19,17,0.2) 100%)' }} />
+
+      <div className="booking-lash-layer" aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
+        {lashStrands.map((strand, index) => (
+          <span
+            key={index}
+            className="booking-lash"
+            style={{
+              left: `${strand.left}%`,
+              top: `${strand.top}%`,
+              width: `${strand.width}px`,
+              height: `${strand.height}px`,
+              transform: `rotate(${strand.rotation}deg)`,
+              opacity: strand.opacity,
+              animationDelay: `${strand.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
+      <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: 'clamp(2rem,5vw,4rem) clamp(2rem,6vw,6rem)' }}>
+        <div style={{ fontSize: '0.65rem', letterSpacing: '0.25em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.6rem' }}>Reserve your appointment</div>
+        <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(2rem,4vw,3.2rem)', color: C.lightText, lineHeight: 1.1 }}>Booking</h1>
+      </div>
+    </div>
+  )
+}
+
 function BookingPage() {
   return (
     <div>
-      <PageHero title="Booking" sub="Reserve your appointment" img="https://images.unsplash.com/photo-1750967785153-ac30b4eb9ac6?w=1400&h=600&fit=crop&auto=format" />
+      <BookingPageHero />
       <section style={{ padding: 'clamp(4rem,8vw,7rem) 0' }}>
         <div style={{ ...pageWrap, maxWidth: 780, textAlign: 'center' }}>
           <SectionLabel>Step 1</SectionLabel>
@@ -872,68 +914,64 @@ function SiteFooter({ go }: { go: (p: Page) => void }) {
   const [footEmail, setFootEmail] = useState('')
   const [footDone, setFootDone]   = useState(false)
   return (
-    <footer style={{ backgroundColor: C.darkBg, color: C.espresso, padding: 'clamp(3rem,7vw,6rem) 0 2rem' }}>
-      <div style={{ ...pageWrap }}>
-        <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr 1.5fr', gap: '3rem', marginBottom: '3.5rem' }}>
-          <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem' }}>
-              <img src={logoMarkCream} alt="" aria-hidden="true" style={{ height: 40, width: 'auto', display: 'block' }} />
-              <div>
-                <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.5rem', lineHeight: 1.1 }}>Talau</div>
-                <div style={{ fontSize: '0.55rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: C.muted }}>Beauty Collective</div>
+    <footer style={{ backgroundColor: C.darkBg, color: C.espresso, padding: 'clamp(3.25rem,7vw,5.5rem) 0 2.5rem' }}>
+      <div style={{ ...pageWrap, display: 'flex', justifyContent: 'center' }}>
+        <div style={{ width: 'min(100%, 1120px)', margin: '0 auto' }}>
+          <div className="footer-grid" style={{ display: 'grid', gridTemplateColumns: '1.8fr 1.1fr 1.1fr 1.5fr', columnGap: '4.5rem', rowGap: '2.5rem', marginBottom: '4rem', alignItems: 'start', justifyItems: 'center' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.25rem' }}>
+                <img src={logoMarkCream} alt="" aria-hidden="true" style={{ height: 40, width: 'auto', display: 'block' }} />
+                <div>
+                  <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '1.5rem', lineHeight: 1.1 }}>Talau</div>
+                  <div style={{ fontSize: '0.55rem', letterSpacing: '0.28em', textTransform: 'uppercase', color: C.muted }}>Beauty Collective</div>
+                </div>
+              </div>
+              <p style={{ fontSize: '0.84rem', color: C.muted, lineHeight: 1.8, maxWidth: 260, marginBottom: '0.25rem' }}>Premium lash extensions and facial treatments in Auckland. Certified, caring, and here for you.</p>
+              <div style={{ fontSize: '0.82rem', color: C.muted, lineHeight: 1.9, display: 'grid', gap: '0.45rem' }}>
+                <div>📍 Auckland, New Zealand</div>
+                <div>📧 angtalaubrown@gmail.com</div>
               </div>
             </div>
-            <p style={{ fontSize: '0.84rem', color: C.muted, lineHeight: 1.8, maxWidth: 260, marginBottom: '1.5rem' }}>Premium lash extensions and facial treatments in Auckland. Certified, caring, and here for you.</p>
-            <div style={{ fontSize: '0.82rem', color: C.muted, lineHeight: 1.9 }}>
-              <div>📍 Auckland, New Zealand</div>
-              <div>📧 angtalaubrown@gmail.com</div>
-            </div>
-          </div>
-          <div>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Navigate</div>
-            {([['About', 'about'], ['Services', 'services-lash'], ['Booking', 'booking'], ['Reviews', 'reviews'], ['Certificates', 'certificates'], ['Contact', 'contact']] as [string, Page][]).map(([l, p]) => (
-              <button key={p} onClick={() => go(p)} style={{ display: 'block', background: 'none', border: 'none', color: C.espresso, fontSize: '0.84rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.2rem 0', textAlign: 'left', transition: 'color 0.2s' }}>
-                {l}
-              </button>
-            ))}
-          </div>
-          <div>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Hours</div>
-            {[['Tue – Fri', '10am – 6pm'], ['Saturday', '9am – 4pm'], ['Sun & Mon', 'Closed']].map(([d, h]) => (
-              <div key={d} style={{ marginBottom: '0.6rem' }}>
-                <div style={{ fontSize: '0.82rem', color: C.espresso, lineHeight: 1.6 }}>{d}</div>
-                <div style={{ fontSize: '0.78rem', color: C.muted }}>{h}</div>
-              </div>
-            ))}
-            <div style={{ marginTop: '1.5rem', fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.75rem' }}>Policies</div>
-            {(['Cancellation Policy', 'Hygiene Policy', 'Deposit Terms'] as const).map(p => (
-              <button key={p} onClick={() => go('services-policies')} style={{ display: 'block', background: 'none', border: 'none', color: C.muted, fontSize: '0.78rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.15rem 0', textAlign: 'left' }}>{p}</button>
-            ))}
-          </div>
-          <div>
-            <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.25rem' }}>Stay in the Loop</div>
-            <p style={{ fontSize: '0.82rem', color: C.muted, lineHeight: 1.7, marginBottom: '1rem' }}>Get your 15% new-client discount plus aftercare tips and first access to bookings.</p>
-            {footDone ? (
-              <div style={{ fontSize: '0.85rem', color: C.gold }}>Thanks! Check your inbox ✓</div>
-            ) : (
-              <form onSubmit={e => { e.preventDefault(); setFootDone(true) }} style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                <input type="email" required placeholder="your@email.com" value={footEmail} onChange={e => setFootEmail(e.target.value)}
-                  style={{ padding: '0.7rem 0.875rem', background: 'rgba(249,245,238,0.14)', border: `1px solid ${C.border}`, color: C.espresso, fontSize: '0.84rem', outline: 'none', fontFamily: "'Outfit', sans-serif" }} />
-                <button type="submit" style={{ backgroundColor: C.terra, color: C.lightText, border: 'none', padding: '0.7rem', fontSize: '0.74rem', letterSpacing: '0.12em', textTransform: 'uppercase', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", fontWeight: 600 }}>
-                  Claim 15% Off
+            <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+              <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.4rem' }}>Navigate</div>
+              {([['About', 'about'], ['Services', 'services-lash'], ['Booking', 'booking'], ['Reviews', 'reviews'], ['Certificates', 'certificates'], ['Contact', 'contact']] as [string, Page][]).map(([l, p]) => (
+                <button key={p} onClick={() => go(p)} style={{ display: 'block', background: 'none', border: 'none', color: C.espresso, fontSize: '0.84rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.35rem 0', textAlign: 'left', transition: 'color 0.2s' }}>
+                  {l}
                 </button>
-              </form>
-            )}
+              ))}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', width: '100%' }}>
+              <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.4rem' }}>Hours</div>
+              {[['Tue – Fri', '10am – 6pm'], ['Saturday', '9am – 4pm'], ['Sun & Mon', 'Closed']].map(([d, h]) => (
+                <div key={d} style={{ marginBottom: '0.85rem' }}>
+                  <div style={{ fontSize: '0.82rem', color: C.espresso, lineHeight: 1.6 }}>{d}</div>
+                  <div style={{ fontSize: '0.78rem', color: C.muted }}>{h}</div>
+                </div>
+              ))}
+              <div style={{ marginTop: '1.5rem', fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '0.9rem' }}>Policies</div>
+              {(['Cancellation Policy', 'Hygiene Policy', 'Deposit Terms'] as const).map(p => (
+                <button key={p} onClick={() => go('services-policies')} style={{ display: 'block', background: 'none', border: 'none', color: C.muted, fontSize: '0.78rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.2rem 0', textAlign: 'left' }}>{p}</button>
+              ))}
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-start', width: '100%' }}>
+              <div style={{ fontSize: '0.65rem', letterSpacing: '0.22em', textTransform: 'uppercase', color: C.gold, marginBottom: '1.1rem' }}>Connect</div>
+              <div style={{ display: 'grid', gap: '0.8rem' }}>
+                {['Instagram', 'Facebook'].map(label => (
+                  <button key={label} style={{ background: 'none', border: 'none', textAlign: 'left', color: C.espresso, fontSize: '0.82rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.25rem 0' }}>{label}</button>
+                ))}
+                <button onClick={() => go('booking')} style={{ background: 'none', border: 'none', textAlign: 'left', color: C.espresso, fontSize: '0.82rem', cursor: 'pointer', fontFamily: "'Outfit', sans-serif", padding: '0.25rem 0' }}>Book Online</button>
+              </div>
+            </div>
           </div>
-        </div>
-        <div style={{ borderTop: '1px solid rgba(45,39,34,0.08)', paddingTop: '1.75rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
-          <div style={{ fontSize: '0.75rem', color: C.muted }}>
-            © {new Date().getFullYear()} Talau Beauty Collective. Auckland, New Zealand.
-          </div>
-          <div style={{ display: 'flex', gap: '1.25rem' }}>
-            {['Instagram', 'Facebook'].map(s => (
-              <span key={s} style={{ fontSize: '0.75rem', color: C.muted, cursor: 'pointer', letterSpacing: '0.05em' }}>{s}</span>
-            ))}
+          <div style={{ borderTop: '1px solid rgba(45,39,34,0.08)', paddingTop: '1.9rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
+            <div style={{ fontSize: '0.75rem', color: C.muted }}>
+              © {new Date().getFullYear()} Talau Beauty Collective. Auckland, New Zealand.
+            </div>
+            <div style={{ display: 'flex', gap: '1.25rem' }}>
+              {['Instagram', 'Facebook'].map(s => (
+                <span key={s} style={{ fontSize: '0.75rem', color: C.muted, cursor: 'pointer', letterSpacing: '0.05em' }}>{s}</span>
+              ))}
+            </div>
           </div>
         </div>
       </div>
